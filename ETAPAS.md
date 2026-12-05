@@ -42,10 +42,10 @@ no histórico do repositório.
   - [x] Execução da AST com ambiente de variáveis por escopo
   - [x] Comandos do domínio geram uma partitura (lista de eventos com tempo em segundos)
   - [x] Erros de execução com linha: nota fora da faixa, divisão por zero, laço infinito, música longa demais
-- [ ] **Etapa 5 — Áudio**
-  - [ ] Sintetizador com 6 timbres (`seno`, `quadrada`, `triangular`, `serra`, `piano`, `orgao`)
-  - [ ] Envelope de ataque/soltura para evitar estalos; normalização contra saturação
-  - [ ] Escrita de WAV (16 bits, 44,1 kHz) e reprodução direta (`--tocar`), só com o JDK
+- [x] **Etapa 5 — Áudio**
+  - [x] Sintetizador com 6 timbres (`seno`, `quadrada`, `triangular`, `serra`, `piano`, `orgao`)
+  - [x] Envelope de ataque/soltura para evitar estalos; normalização contra saturação
+  - [x] Escrita de WAV (16 bits, 44,1 kHz) e reprodução direta (`--tocar`), só com o JDK
 - [ ] **Etapa 6 — Exemplos e documentação**
   - [ ] Exemplos válidos demonstrando a linguagem
   - [ ] Exemplos inválidos para cada fase, com o erro esperado anotado na primeira linha

@@ -4,10 +4,15 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
+
+import javax.sound.sampled.LineUnavailableException;
 
 import org.antlr.v4.runtime.Token;
 
 import melodia.ast.ImpressoraAst;
+import melodia.audio.SaidaAudio;
+import melodia.audio.Sintetizador;
 import melodia.erros.Diagnostico;
 import melodia.erros.RelatorErros;
 import melodia.execucao.ErroExecucao;
@@ -28,28 +33,43 @@ public final class Main {
     static final String AJUDA = """
             uso: melodia <programa.mel> [opções]
 
+            Compila e executa o programa, gerando um arquivo .wav com a música.
+
             opções:
+              -o <arquivo>  nome do .wav gerado (padrão: o nome do programa com .wav)
+              --tocar       toca a música nas caixas de som depois de gerar o .wav
+              --partitura   mostra a lista de sons gerada pelo interpretador
               --tokens      mostra os tokens produzidos pela análise léxica e para
               --ast         mostra a árvore sintática abstrata (AST) e para
-              --check       só faz as análises léxica, sintática e semântica
-              --partitura   mostra a lista de sons gerada pelo interpretador
+              --check       só faz as análises léxica, sintática e semântica e para
               --ajuda       mostra esta ajuda
 
             códigos de saída: 0 sucesso, 1 erro de compilação, 2 erro de execução,
-                              3 erro de arquivo, 64 uso incorreto
+                              3 erro de arquivo ou de áudio, 64 uso incorreto
             """;
 
-    record Opcoes(Path arquivo, boolean tokens, boolean ast, boolean check, boolean partitura, boolean ajuda) {
+    record Opcoes(Path arquivo, Path saida, boolean tokens, boolean ast, boolean check, boolean partitura,
+            boolean tocar, boolean ajuda) {
 
         static Opcoes ler(String[] args) {
             Path arquivo = null;
+            Path saida = null;
             boolean tokens = false;
             boolean ast = false;
             boolean check = false;
             boolean partitura = false;
+            boolean tocar = false;
             boolean ajuda = false;
-            for (String arg : args) {
+            for (int i = 0; i < args.length; i++) {
+                String arg = args[i];
                 switch (arg) {
+                    case "-o", "--saida" -> {
+                        if (i + 1 >= args.length) {
+                            throw new IllegalArgumentException("a opção " + arg + " precisa do nome do arquivo");
+                        }
+                        saida = Path.of(args[++i]);
+                    }
+                    case "--tocar" -> tocar = true;
                     case "--tokens" -> tokens = true;
                     case "--ast" -> ast = true;
                     case "--check" -> check = true;
@@ -69,7 +89,11 @@ public final class Main {
             if (arquivo == null && !ajuda) {
                 throw new IllegalArgumentException("informe o arquivo do programa (.mel)");
             }
-            return new Opcoes(arquivo, tokens, ast, check, partitura, ajuda);
+            if (saida == null && arquivo != null) {
+                String nome = arquivo.getFileName().toString().replaceFirst("\\.[^.]*$", "") + ".wav";
+                saida = arquivo.resolveSibling(nome);
+            }
+            return new Opcoes(arquivo, saida, tokens, ast, check, partitura, tocar, ajuda);
         }
     }
 
@@ -139,8 +163,27 @@ public final class Main {
         }
         if (opcoes.partitura()) {
             out.print(partitura.descrever());
-        } else {
-            out.printf("Partitura gerada: %d sons, %.2f s.%n", partitura.eventos().size(), partitura.duracaoTotal());
+        }
+
+        // Backend de áudio
+        float[] audio = new Sintetizador().sintetizar(partitura);
+        try {
+            SaidaAudio.gravarWav(audio, opcoes.saida());
+        } catch (IOException e) {
+            err.println("melodia: não foi possível gravar " + opcoes.saida() + ": " + e.getMessage());
+            return ERRO_ARQUIVO;
+        }
+        out.printf(Locale.ROOT, "Música gerada em %s (%d sons, %.2f s).%n", opcoes.saida(),
+                partitura.eventos().size(), partitura.duracaoTotal());
+
+        if (opcoes.tocar()) {
+            out.println("Tocando...");
+            try {
+                SaidaAudio.tocar(audio);
+            } catch (LineUnavailableException | IllegalArgumentException e) {
+                err.println("melodia: não foi possível usar a saída de áudio: " + e.getMessage());
+                return ERRO_ARQUIVO;
+            }
         }
         return SUCESSO;
     }
