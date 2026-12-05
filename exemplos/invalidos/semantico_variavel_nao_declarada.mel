@@ -1,0 +1,4 @@
+// espera: semantico linha 4
+nota inicio = C4;
+tocar inicio, 1;
+tocar inico + 2, 1;

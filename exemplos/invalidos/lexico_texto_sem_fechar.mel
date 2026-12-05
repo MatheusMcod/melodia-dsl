@@ -1,0 +1,4 @@
+// espera: lexico linha 3
+instrumento "piano";
+mostrar "terminou;
+tocar C4, 1;

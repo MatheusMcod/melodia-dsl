@@ -1,0 +1,27 @@
+// "Brilha, brilha, estrelinha": melodia tradicional (domínio público).
+// Forma A - B - B - A. Mostra: float, while com contador, if/else, repetir e durações em variáveis.
+
+bpm 110;
+instrumento "piano";
+volume 0.7;
+
+float seminima = 1;   // um tempo
+float minima = 2;     // dois tempos
+int parte = 1;
+
+while parte <= 3 {
+    if parte == 2 {
+        // Parte B, tocada duas vezes
+        repetir 2 {
+            tocar G4, seminima; tocar G4, seminima; tocar F4, seminima; tocar F4, seminima;
+            tocar E4, seminima; tocar E4, seminima; tocar D4, minima;
+        }
+    } else {
+        // Parte A
+        tocar C4, seminima; tocar C4, seminima; tocar G4, seminima; tocar G4, seminima;
+        tocar A4, seminima; tocar A4, seminima; tocar G4, minima;
+        tocar F4, seminima; tocar F4, seminima; tocar E4, seminima; tocar E4, seminima;
+        tocar D4, seminima; tocar D4, seminima; tocar C4, minima;
+    }
+    parte = parte + 1;
+}

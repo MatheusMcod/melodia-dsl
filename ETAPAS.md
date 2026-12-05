@@ -46,11 +46,11 @@ no histórico do repositório.
   - [x] Sintetizador com 6 timbres (`seno`, `quadrada`, `triangular`, `serra`, `piano`, `orgao`)
   - [x] Envelope de ataque/soltura para evitar estalos; normalização contra saturação
   - [x] Escrita de WAV (16 bits, 44,1 kHz) e reprodução direta (`--tocar`), só com o JDK
-- [ ] **Etapa 6 — Exemplos e documentação**
-  - [ ] Exemplos válidos demonstrando a linguagem
-  - [ ] Exemplos inválidos para cada fase, com o erro esperado anotado na primeira linha
-  - [ ] Teste automático que roda todos os exemplos
-  - [ ] README com instruções de uso e a gramática detalhada
+- [x] **Etapa 6 — Exemplos e documentação**
+  - [x] Exemplos válidos demonstrando a linguagem
+  - [x] Exemplos inválidos para cada fase, com o erro esperado anotado na primeira linha
+  - [x] Teste automático que roda todos os exemplos
+  - [x] README com instruções de uso e a gramática detalhada
 
 ## Ideias para depois da entrega
 

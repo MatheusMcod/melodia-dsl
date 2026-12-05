@@ -1,0 +1,3 @@
+// espera: semantico linha 2
+instrumento "violão";
+tocar C4, 1;

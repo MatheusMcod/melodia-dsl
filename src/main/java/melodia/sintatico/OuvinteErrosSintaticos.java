@@ -86,12 +86,36 @@ final class OuvinteErrosSintaticos extends BaseErrorListener {
             mensagem = msg;
         }
 
+        String dica = dica(atual, anterior, msg);
+
+        // "toca C4, 1;": o problema real é a palavra desconhecida no início da instrução.
+        Token palavra = palavraChaveDigitadaErrada(atual, anterior);
+        if (palavra != null) {
+            mensagem = "palavra desconhecida '" + palavra.getText() + "' no início da instrução";
+            pos = Pos.de(palavra);
+        }
+
         // Um erro por linha: os seguintes costumam ser consequência do primeiro.
         int linhaDoErro = pos.linha();
         if (erros.stream().anyMatch(d -> d.linha() == linhaDoErro)) {
             return;
         }
-        erros.add(Diagnostico.erro(Fase.SINTATICO, pos, mensagem, dica(atual, anterior, msg)));
+        erros.add(Diagnostico.erro(Fase.SINTATICO, pos, mensagem, dica));
+    }
+
+    /** Um nome no começo da linha, parecido com uma palavra-chave (como "toca" ou "Tocar"), ou null. */
+    private Token palavraChaveDigitadaErrada(Token atual, Token anterior) {
+        for (Token t : new Token[] {atual, anterior}) {
+            if (t == null || t.getType() != MelodiaLexer.ID) {
+                continue;
+            }
+            Token antes = vizinho(t, -1);
+            boolean inicioDaLinha = antes == null || antes.getLine() < t.getLine();
+            if (inicioDaLinha && Sugestoes.maisParecida(t.getText(), PALAVRAS_CHAVE).isPresent()) {
+                return t;
+            }
+        }
+        return null;
     }
 
     private String dica(Token atual, Token anterior, String msg) {

@@ -1,0 +1,7 @@
+// espera: semantico linha 5
+// Este if nunca executa, mas a análise semântica verifica o programa inteiro antes de rodar.
+int volta = 1;
+if volta > 100 {
+    tocar "E4", 1;
+}
+tocar C4, 1;

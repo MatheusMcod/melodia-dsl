@@ -1,0 +1,6 @@
+// espera: sintatico linha 3
+int i = 0;
+while i < 4
+    tocar C4, 1;
+    i = i + 1;
+}

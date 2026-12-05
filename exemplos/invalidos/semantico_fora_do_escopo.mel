@@ -1,0 +1,7 @@
+// espera: semantico linha 7
+int i = 0;
+while i < 2 {
+    nota n = C4 + i;
+    i = i + 1;
+}
+tocar n, 1;

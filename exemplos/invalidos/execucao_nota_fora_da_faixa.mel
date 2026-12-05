@@ -1,0 +1,8 @@
+// espera: execucao linha 6
+nota n = C8;
+int i = 0;
+while i < 20 {
+    tocar n, 0.25;
+    n = n + 1;
+    i = i + 1;
+}

@@ -146,7 +146,9 @@ class SintaticoTest {
 
     @Test
     void palavraChaveDigitadaErradaGanhaDica() {
-        Diagnostico erro = erros("toca C4, 1;").get(0);
+        Diagnostico erro = erros("bpm 90;\ntoca C4, 1;").get(0);
+        assertEquals("palavra desconhecida 'toca' no início da instrução", erro.mensagem());
+        assertEquals(new Pos(2, 1, 4), erro.pos());
         assertEquals("você quis dizer 'tocar'?", erro.dica());
     }
 

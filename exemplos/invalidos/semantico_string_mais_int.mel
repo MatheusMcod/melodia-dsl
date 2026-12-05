@@ -1,0 +1,5 @@
+// espera: semantico linha 3
+int faixa = 1;
+string titulo = "Faixa " + faixa;
+mostrar titulo;
+tocar C4, 1;

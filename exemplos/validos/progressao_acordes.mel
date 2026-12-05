@@ -1,0 +1,34 @@
+// Progressão I - V - vi - IV em dó maior, tocada duas vezes e crescendo.
+// Mostra: else if, % (resto), acordes montados com nota + int, float acumulando e escopo por bloco.
+
+bpm 80;
+instrumento "orgao";
+
+float intensidade = 0.3;
+int compasso = 1;
+
+while compasso <= 8 {
+    int grau = compasso % 4;   // 1, 2, 3, 0, 1, 2, 3, 0
+    nota raiz = C4;
+    int terca = 4;             // terça maior (4 semitons)
+
+    if grau == 1 {
+        raiz = C4;             // I  - dó maior
+    } else if grau == 2 {
+        raiz = G3;             // V  - sol maior
+    } else if grau == 3 {
+        raiz = A3;             // vi - lá menor
+        terca = 3;             // terça menor (3 semitons)
+    } else {
+        raiz = F3;             // IV - fá maior
+    }
+
+    volume intensidade;
+    acorde [raiz, raiz + terca, raiz + 7], 2;
+    intensidade = intensidade + 0.08;
+    compasso = compasso + 1;
+}
+
+volume 0.9;
+acorde [C3, C4, E4, G4], 4;
+mostrar "Progressão tocada; o volume chegou a ", intensidade;

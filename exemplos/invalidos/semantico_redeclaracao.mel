@@ -1,0 +1,4 @@
+// espera: semantico linha 3
+int tempos = 1;
+int tempos = 2;
+tocar C4, tempos;

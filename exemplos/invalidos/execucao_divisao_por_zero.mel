@@ -1,0 +1,6 @@
+// espera: execucao linha 5
+int partes = 4;
+repetir 5 {
+    partes = partes - 1;
+    tocar C4, 4 / partes;
+}

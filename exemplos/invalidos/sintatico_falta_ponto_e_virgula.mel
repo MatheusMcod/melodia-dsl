@@ -1,0 +1,4 @@
+// espera: sintatico linha 3
+bpm 120;
+tocar C4, 1
+tocar D4, 1;

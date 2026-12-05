@@ -1,0 +1,4 @@
+// espera: semantico linha 3
+int compassos = 4;
+compassos = compassos / 1.5;
+repetir compassos { tocar C4, 1; }

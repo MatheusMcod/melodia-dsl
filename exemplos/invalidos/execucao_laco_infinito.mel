@@ -1,0 +1,6 @@
+// espera: execucao linha 4
+int i = 0;
+tocar C4, 1;
+while i < 10 {
+    i = i * 2;
+}

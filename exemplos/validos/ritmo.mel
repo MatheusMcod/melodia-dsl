@@ -1,0 +1,32 @@
+// Batida com acento a cada quatro tempos e uma linha de baixo.
+// Mostra: string, mostrar, % (resto), troca de instrumento e de volume, pausa e mudança de nota no meio.
+
+bpm 128;
+string titulo = "Groove em quatro tempos";
+mostrar "Tocando: ", titulo;
+
+int batida = 0;
+nota baixo = E2;
+
+while batida < 16 {
+    if batida % 4 == 0 {
+        instrumento "quadrada";
+        volume 0.9;
+        tocar baixo, 0.5;            // tempo forte: nota grave
+    } else {
+        instrumento "triangular";
+        volume 0.5;
+        tocar baixo + 12, 0.5;       // tempos fracos: uma oitava acima
+    }
+    pausa 0.5;
+
+    if batida == 7 {
+        baixo = A2;                  // muda o baixo na metade
+    }
+    batida = batida + 1;
+}
+
+instrumento "serra";
+volume 0.6;
+acorde [E3, B3, E4], 2;
+mostrar "Fim de ", titulo, " (", batida, " batidas)";

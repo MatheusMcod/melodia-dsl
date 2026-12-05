@@ -1,0 +1,4 @@
+// espera: lexico linha 4
+bpm 120;
+nota n = C4;
+tocar n @ 1;

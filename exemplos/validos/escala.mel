@@ -1,0 +1,33 @@
+// Escala de dó maior subindo e descendo.
+// Mostra: variáveis int e nota, while, if/else, || e aritmética de notas (nota + int).
+
+bpm 160;
+instrumento "piano";
+
+nota atual = C4;
+int grau = 0;
+
+// Subindo: tom, tom, semitom, tom, tom, tom, semitom
+while grau < 7 {
+    tocar atual, 1;
+    if grau == 2 || grau == 6 {
+        atual = atual + 1;
+    } else {
+        atual = atual + 2;
+    }
+    grau = grau + 1;
+}
+
+// Descendo: o mesmo caminho ao contrário
+while grau > 0 {
+    tocar atual, 1;
+    grau = grau - 1;
+    if grau == 2 || grau == 6 {
+        atual = atual - 1;
+    } else {
+        atual = atual - 2;
+    }
+}
+tocar atual, 3;
+
+mostrar "Escala de dó maior tocada, de ", C4, " até ", C5, " e de volta.";
