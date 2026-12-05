@@ -3,9 +3,11 @@ package melodia;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Path;
+import java.util.List;
 
 import org.antlr.v4.runtime.Token;
 
+import melodia.ast.ImpressoraAst;
 import melodia.erros.Diagnostico;
 import melodia.erros.RelatorErros;
 import melodia.fonte.CodigoFonte;
@@ -23,21 +25,24 @@ public final class Main {
             uso: melodia <programa.mel> [opções]
 
             opções:
-              --tokens      mostra os tokens produzidos pela análise léxica
+              --tokens      mostra os tokens produzidos pela análise léxica e para
+              --ast         mostra a árvore sintática abstrata (AST) e para
               --ajuda       mostra esta ajuda
 
             códigos de saída: 0 sucesso, 1 erro de compilação, 3 erro ao ler arquivo, 64 uso incorreto
             """;
 
-    record Opcoes(Path arquivo, boolean tokens, boolean ajuda) {
+    record Opcoes(Path arquivo, boolean tokens, boolean ast, boolean ajuda) {
 
         static Opcoes ler(String[] args) {
             Path arquivo = null;
             boolean tokens = false;
+            boolean ast = false;
             boolean ajuda = false;
             for (String arg : args) {
                 switch (arg) {
                     case "--tokens" -> tokens = true;
+                    case "--ast" -> ast = true;
                     case "--ajuda", "-h", "--help" -> ajuda = true;
                     default -> {
                         if (arg.startsWith("-")) {
@@ -53,7 +58,7 @@ public final class Main {
             if (arquivo == null && !ajuda) {
                 throw new IllegalArgumentException("informe o arquivo do programa (.mel)");
             }
-            return new Opcoes(arquivo, tokens, ajuda);
+            return new Opcoes(arquivo, tokens, ast, ajuda);
         }
     }
 
@@ -86,35 +91,44 @@ public final class Main {
             err.println("melodia: não foi possível ler o arquivo " + opcoes.arquivo());
             return ERRO_ARQUIVO;
         }
+        var relator = new RelatorErros(fonte);
+
+        if (opcoes.tokens()) {
+            var lexico = AnalisadorLexico.analisar(fonte);
+            imprimirTokens(lexico.tokens().getTokens(), out);
+            return relatar(lexico.erros(), relator, err) ? ERRO_COMPILACAO : SUCESSO;
+        }
 
         var resultado = Compilador.compilar(fonte);
-        if (opcoes.tokens()) {
-            imprimirTokens(resultado, out);
+        if (opcoes.ast() && resultado.programa() != null) {
+            out.print(ImpressoraAst.imprimir(resultado.programa()));
         }
-        var relator = new RelatorErros(fonte);
-        for (Diagnostico d : resultado.diagnosticos()) {
-            err.print(relator.formatar(d));
-        }
-        if (resultado.temErros()) {
-            err.println(resumo(resultado));
+        if (relatar(resultado.diagnosticos(), relator, err)) {
             return ERRO_COMPILACAO;
         }
-        if (!opcoes.tokens()) {
-            out.println("Análise léxica concluída sem erros. (As próximas fases chegam nas etapas seguintes.)");
+        if (!opcoes.ast()) {
+            out.println("Análises léxica e sintática concluídas sem erros.");
         }
         return SUCESSO;
     }
 
-    private static void imprimirTokens(Compilador.Resultado resultado, PrintStream out) {
+    /** Escreve os diagnósticos e diz se algum deles é erro. */
+    private static boolean relatar(List<Diagnostico> diagnosticos, RelatorErros relator, PrintStream err) {
+        for (Diagnostico d : diagnosticos) {
+            err.print(relator.formatar(d));
+        }
+        long erros = diagnosticos.stream().filter(Diagnostico::ehErro).count();
+        if (erros > 0) {
+            err.println(erros == 1 ? "1 erro encontrado." : erros + " erros encontrados.");
+        }
+        return erros > 0;
+    }
+
+    private static void imprimirTokens(List<Token> tokens, PrintStream out) {
         out.println(" linha:col  tipo             texto");
-        for (Token t : resultado.tokens().getTokens()) {
+        for (Token t : tokens) {
             out.printf("%6d:%-4d %-16s %s%n", t.getLine(), t.getCharPositionInLine() + 1,
                     AnalisadorLexico.nomeDoTipo(t), t.getType() == Token.EOF ? "" : t.getText());
         }
-    }
-
-    private static String resumo(Compilador.Resultado resultado) {
-        long erros = resultado.diagnosticos().stream().filter(Diagnostico::ehErro).count();
-        return erros == 1 ? "1 erro encontrado." : erros + " erros encontrados.";
     }
 }

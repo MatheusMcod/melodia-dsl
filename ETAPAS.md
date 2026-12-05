@@ -25,12 +25,12 @@ no histórico do repositório.
   - [x] Comentários de linha `//`
   - [x] Tokens de erro (`ERRO`, `TEXTO_ABERTO`) tratados por uma fase léxica própria
   - [x] Todos os erros léxicos do arquivo de uma vez, com linha, coluna e trecho marcado com `^`
-- [ ] **Etapa 2 — Sintático + AST**
-  - [ ] Listener de erros que traduz as mensagens do ANTLR para português
-  - [ ] `;` esquecido apontado na linha certa (a do comando, não a seguinte)
-  - [ ] Dica para palavra-chave digitada errado (`toca` → `tocar`)
-  - [ ] AST própria com `record`s (`Expr`, `Instr`, `Programa`), independente da parse tree
-  - [ ] Impressão da AST (`--ast`)
+- [x] **Etapa 2 — Sintático + AST**
+  - [x] Listener de erros que traduz as mensagens do ANTLR para português
+  - [x] `;` esquecido apontado na linha certa (a do comando, não a seguinte)
+  - [x] Dica para palavra-chave digitada errado (`toca` → `tocar`)
+  - [x] AST própria com `record`s (`Expr`, `Instr`, `Programa`), independente da parse tree
+  - [x] Impressão da AST (`--ast`)
 - [ ] **Etapa 3 — Semântico**
   - [ ] Tabela de símbolos com pilha de escopos
   - [ ] Variável não declarada (com sugestão de nome parecido), redeclaração, uso fora do escopo

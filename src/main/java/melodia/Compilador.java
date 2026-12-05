@@ -4,16 +4,23 @@ import java.util.List;
 
 import org.antlr.v4.runtime.CommonTokenStream;
 
+import melodia.ast.Programa;
 import melodia.erros.Diagnostico;
 import melodia.fonte.CodigoFonte;
 import melodia.lexico.AnalisadorLexico;
+import melodia.sintatico.AnalisadorSintatico;
+import melodia.sintatico.ConstrutorAst;
 
 /**
  * Encadeia as fases de análise. Cada fase só roda se a anterior não encontrou erros.
  */
 public final class Compilador {
 
-    public record Resultado(CodigoFonte fonte, CommonTokenStream tokens, List<Diagnostico> diagnosticos) {
+    /**
+     * @param programa a AST, ou {@code null} se houve erro léxico ou sintático
+     */
+    public record Resultado(CodigoFonte fonte, CommonTokenStream tokens, Programa programa,
+            List<Diagnostico> diagnosticos) {
 
         public boolean temErros() {
             return diagnosticos.stream().anyMatch(Diagnostico::ehErro);
@@ -25,6 +32,16 @@ public final class Compilador {
 
     public static Resultado compilar(CodigoFonte fonte) {
         var lexico = AnalisadorLexico.analisar(fonte);
-        return new Resultado(fonte, lexico.tokens(), lexico.erros());
+        if (!lexico.erros().isEmpty()) {
+            return new Resultado(fonte, lexico.tokens(), null, lexico.erros());
+        }
+
+        var sintatico = AnalisadorSintatico.analisar(lexico.tokens());
+        if (!sintatico.erros().isEmpty()) {
+            return new Resultado(fonte, lexico.tokens(), null, sintatico.erros());
+        }
+
+        Programa programa = new ConstrutorAst().construir(sintatico.arvore());
+        return new Resultado(fonte, lexico.tokens(), programa, List.of());
     }
 }
