@@ -20,11 +20,11 @@ no histórico do repositório.
   - [x] Projeto Maven com Java 21 e ANTLR 4.13.2 (`antlr4-maven-plugin`)
   - [x] Maven Wrapper (`mvnw`, `mvnw.cmd`) para não depender de Maven instalado
   - [x] Jar executável `target/melodia.jar` e atalhos `melodia.cmd` / `melodia`
-- [ ] **Etapa 1 — Léxico**
-  - [ ] Tokens: palavras-chave, `NOTA` (`C4`, `F#3`, `Bb2`), `INTEIRO`, `REAL`, `TEXTO`, `ID`, operadores
-  - [ ] Comentários `//` e `/* */`
-  - [ ] Tokens de erro (`ERRO`, `TEXTO_ABERTO`) tratados por uma fase léxica própria
-  - [ ] Todos os erros léxicos do arquivo de uma vez, com linha, coluna e trecho marcado com `^`
+- [x] **Etapa 1 — Léxico**
+  - [x] Tokens: palavras-chave, `NOTA` (`C4`, `F#3`, `Bb2`), `INTEIRO`, `REAL`, `TEXTO`, `ID`, operadores
+  - [x] Comentários de linha `//`
+  - [x] Tokens de erro (`ERRO`, `TEXTO_ABERTO`) tratados por uma fase léxica própria
+  - [x] Todos os erros léxicos do arquivo de uma vez, com linha, coluna e trecho marcado com `^`
 - [ ] **Etapa 2 — Sintático + AST**
   - [ ] Listener de erros que traduz as mensagens do ANTLR para português
   - [ ] `;` esquecido apontado na linha certa (a do comando, não a seguinte)
