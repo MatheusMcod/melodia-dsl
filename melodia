@@ -1,0 +1,3 @@
+#!/bin/sh
+# Atalho para rodar o compilador Melodia no Linux/macOS: ./melodia exemplos/validos/escala.mel
+exec java -jar "$(dirname "$0")/target/melodia.jar" "$@"

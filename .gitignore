@@ -1,0 +1,23 @@
+# Saidas do Maven (inclui o lexer/parser gerados pelo ANTLR)
+target/
+
+# Audio gerado ao rodar os exemplos
+*.wav
+
+# IDEs e editores
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ANTLR gerado fora do target (plugins de IDE)
+.antlr/
+*.interp
+*.tokens
