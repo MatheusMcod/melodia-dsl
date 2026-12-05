@@ -38,10 +38,10 @@ no histórico do repositório.
   - [x] Regras do domínio: `nota + int` transpõe, `nota - nota` dá o intervalo, instrumento válido, faixas de `bpm` e `volume`
   - [x] Ramos que não executam também são verificados
   - [x] Avisos: variável não usada, variável que esconde outra, programa sem som
-- [ ] **Etapa 4 — Interpretador**
-  - [ ] Execução da AST com ambiente de variáveis por escopo
-  - [ ] Comandos do domínio geram uma partitura (lista de eventos com tempo em segundos)
-  - [ ] Erros de execução com linha: nota fora da faixa, divisão por zero, laço infinito, música longa demais
+- [x] **Etapa 4 — Interpretador**
+  - [x] Execução da AST com ambiente de variáveis por escopo
+  - [x] Comandos do domínio geram uma partitura (lista de eventos com tempo em segundos)
+  - [x] Erros de execução com linha: nota fora da faixa, divisão por zero, laço infinito, música longa demais
 - [ ] **Etapa 5 — Áudio**
   - [ ] Sintetizador com 6 timbres (`seno`, `quadrada`, `triangular`, `serra`, `piano`, `orgao`)
   - [ ] Envelope de ataque/soltura para evitar estalos; normalização contra saturação
