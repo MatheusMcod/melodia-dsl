@@ -8,6 +8,7 @@ import melodia.ast.Programa;
 import melodia.erros.Diagnostico;
 import melodia.fonte.CodigoFonte;
 import melodia.lexico.AnalisadorLexico;
+import melodia.semantico.AnalisadorSemantico;
 import melodia.sintatico.AnalisadorSintatico;
 import melodia.sintatico.ConstrutorAst;
 
@@ -42,6 +43,7 @@ public final class Compilador {
         }
 
         Programa programa = new ConstrutorAst().construir(sintatico.arvore());
-        return new Resultado(fonte, lexico.tokens(), programa, List.of());
+        List<Diagnostico> semantico = new AnalisadorSemantico().analisar(programa);
+        return new Resultado(fonte, lexico.tokens(), programa, semantico);
     }
 }

@@ -31,13 +31,13 @@ no histórico do repositório.
   - [x] Dica para palavra-chave digitada errado (`toca` → `tocar`)
   - [x] AST própria com `record`s (`Expr`, `Instr`, `Programa`), independente da parse tree
   - [x] Impressão da AST (`--ast`)
-- [ ] **Etapa 3 — Semântico**
-  - [ ] Tabela de símbolos com pilha de escopos
-  - [ ] Variável não declarada (com sugestão de nome parecido), redeclaração, uso fora do escopo
-  - [ ] Checagem de tipos (`string + int`, `int = 2.5`, condição não booleana, argumentos dos comandos)
-  - [ ] Regras do domínio: `nota + int` transpõe, `nota - nota` dá o intervalo, instrumento válido, faixas de `bpm` e `volume`
-  - [ ] Ramos que não executam também são verificados
-  - [ ] Avisos: variável não usada, variável que esconde outra, programa sem som
+- [x] **Etapa 3 — Semântico**
+  - [x] Tabela de símbolos com pilha de escopos
+  - [x] Variável não declarada (com sugestão de nome parecido), redeclaração, uso fora do escopo
+  - [x] Checagem de tipos (`string + int`, `int = 2.5`, condição não booleana, argumentos dos comandos)
+  - [x] Regras do domínio: `nota + int` transpõe, `nota - nota` dá o intervalo, instrumento válido, faixas de `bpm` e `volume`
+  - [x] Ramos que não executam também são verificados
+  - [x] Avisos: variável não usada, variável que esconde outra, programa sem som
 - [ ] **Etapa 4 — Interpretador**
   - [ ] Execução da AST com ambiente de variáveis por escopo
   - [ ] Comandos do domínio geram uma partitura (lista de eventos com tempo em segundos)

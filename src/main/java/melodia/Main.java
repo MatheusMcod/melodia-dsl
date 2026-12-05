@@ -27,22 +27,25 @@ public final class Main {
             opções:
               --tokens      mostra os tokens produzidos pela análise léxica e para
               --ast         mostra a árvore sintática abstrata (AST) e para
+              --check       só faz as análises léxica, sintática e semântica
               --ajuda       mostra esta ajuda
 
             códigos de saída: 0 sucesso, 1 erro de compilação, 3 erro ao ler arquivo, 64 uso incorreto
             """;
 
-    record Opcoes(Path arquivo, boolean tokens, boolean ast, boolean ajuda) {
+    record Opcoes(Path arquivo, boolean tokens, boolean ast, boolean check, boolean ajuda) {
 
         static Opcoes ler(String[] args) {
             Path arquivo = null;
             boolean tokens = false;
             boolean ast = false;
+            boolean check = false;
             boolean ajuda = false;
             for (String arg : args) {
                 switch (arg) {
                     case "--tokens" -> tokens = true;
                     case "--ast" -> ast = true;
+                    case "--check" -> check = true;
                     case "--ajuda", "-h", "--help" -> ajuda = true;
                     default -> {
                         if (arg.startsWith("-")) {
@@ -58,7 +61,7 @@ public final class Main {
             if (arquivo == null && !ajuda) {
                 throw new IllegalArgumentException("informe o arquivo do programa (.mel)");
             }
-            return new Opcoes(arquivo, tokens, ast, ajuda);
+            return new Opcoes(arquivo, tokens, ast, check, ajuda);
         }
     }
 
@@ -106,9 +109,12 @@ public final class Main {
         if (relatar(resultado.diagnosticos(), relator, err)) {
             return ERRO_COMPILACAO;
         }
-        if (!opcoes.ast()) {
-            out.println("Análises léxica e sintática concluídas sem erros.");
+        if (opcoes.ast()) {
+            return SUCESSO;
         }
+        long avisos = resultado.diagnosticos().size();
+        out.println("Programa válido: nenhum erro" + (avisos == 0 ? "" : avisos == 1 ? ", 1 aviso" : ", " + avisos + " avisos")
+                + ".");
         return SUCESSO;
     }
 
